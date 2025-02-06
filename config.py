@@ -2,12 +2,10 @@ import os
 import re
 import sys
 import configparser
-
 from dotenv import load_dotenv
-import PySimpleGUI as sg
-
+import tkinter as tk
+from tkinter import messagebox
 from encerra import Encerra
-
 
 PADRAO_OPENAI = r"^sk-[A-Za-z0-9]{48}$"
 PADRAO_BING = r"^[0-9a-f]{32}$"
@@ -27,7 +25,8 @@ class Config:
         self.chaves_incorretas()
 
     def exibe_erro_e_fecha(self, mensagem, titulo):
-        sg.popup(mensagem, title=titulo)
+        # Usando Tkinter para exibir a mensagem de erro
+        messagebox.showerror(titulo, mensagem)
         Encerra.encerra()
 
     def validar_existencia_de_chaves(self):
@@ -64,3 +63,21 @@ class Config:
         elif self.verificar_chave_bing():
             self.exibe_erro_e_fecha("Erro: A chave do Bing está incorreta.", 
                                     "Bing API Key Format Error")
+
+# Exemplo de uso do Tkinter para criação de uma janela
+def criar_janela():
+    root = tk.Tk()
+    root.title("Configuração das Chaves")
+
+    label = tk.Label(root, text="Por favor, configure as chaves.")
+    label.pack(padx=20, pady=10)
+
+    button = tk.Button(root, text="Fechar", command=root.quit)
+    button.pack(pady=20)
+
+    root.mainloop()
+
+# Inicializando a classe Config
+if __name__ == "__main__":
+    config = Config()
+    criar_janela()

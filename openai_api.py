@@ -1,8 +1,8 @@
-import PySimpleGUI as sg
-import openai
-
+from openai import OpenAI
 from config import Config
-
+import tkinter as tk
+from tkinter import messagebox
+import openai
 
 class OpenAIBOT:
     def __init__(self, nome, idade, moradia, humor, personagem, mensagem):
@@ -14,7 +14,7 @@ class OpenAIBOT:
         self.mensagem = mensagem
         config = Config()
         self.openai_api_key = config.openai_api_key
-        openai.api_key = self.openai_api_key
+        self.client = OpenAI(api_key=self.openai_api_key)  # Instancia o client aqui
 
     def gerar_prompt(self, historico):
         self.TRECHO_FINAL_PROMPT = (
@@ -36,16 +36,25 @@ class OpenAIBOT:
 
     def enviar_prompt(self, historico):
         try:
-            response = openai.Completion.create(
-                engine="text-davinci-003",
-                prompt=self.gerar_prompt(historico),
-                temperature=0.3,  # grau de aleatoriedade das respostas
-                max_tokens=216,  # tamanho da resposta
-                top_p=0.6,  # parâmetro de amostragem núcleo
-                frequency_penalty=0.3,  # penalidade por frequência
-                presence_penalty=0.9,  # penalidade por presença
+            response = self.client.chat.completions.create(
+                model="gpt-3.5-turbo",  # ou outro modelo desejado
+                messages=[
+                    {"role": "system", "content": "Você é um assistente virtual."},
+                    {"role": "user", "content": self.gerar_prompt(historico)}
+                ],
+                temperature=0.3,
+                max_tokens=216,
+                top_p=0.6,
+                frequency_penalty=0.3,
+                presence_penalty=0.9
             )
-            resposta = response.choices[0].text.strip()
+            resposta = response.choices[0].message.content.strip()
             return resposta
         except openai.OpenAIError as erro:
-            sg.popup(f"Erro ao conversar com o personagem!\n\n\nErro: {erro}", title="OpenAIError")
+            self.exibe_erro(f"Erro ao conversar com o personagem!\n\n\nErro: {erro}", "OpenAIError")
+
+    def exibe_erro(self, mensagem, titulo):
+        root = tk.Tk()
+        root.withdraw()  # Esconde a janela principal
+        messagebox.showerror(titulo, mensagem)  # Exibe o popup de erro
+        root.quit()  # Fecha o tkinter após o erro ser mostrado

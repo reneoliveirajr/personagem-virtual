@@ -23,3 +23,39 @@ No momento só estou trabalhando em melhorias da versão ALPHA 3.1
 
 [![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=reneoliveirajr_personagem-virtual)](https://sonarcloud.io/summary/new_code?id=reneoliveirajr_personagem-virtual)
 
+# Guia de Instalação e Execução do Personagem Virtual
+
+## Pré-requisitos
+
+1. **Instalar Python 3.11**:
+
+   ```bash
+   sudo apt update
+   sudo apt install python3.11 python3.11-venv python3.11-dev
+   ```
+
+2. **Instalar dependências**:
+
+   ```bash
+   pip3 install -r requirements.txt
+   ```
+
+3. **Instalar `tkinter`** (necessário para o Pillow):
+
+   ```bash
+   sudo apt install python3-tk
+   ```
+
+4. **Verificar instalação do `tkinter`**:
+
+   ```bash
+   python3 -m tkinter
+   ```
+
+   (Se uma janela aparecer, está correto.)
+
+## Rodar o projeto
+
+```bash
+python3 main.py
+```
