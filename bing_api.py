@@ -2,7 +2,7 @@ from io import BytesIO
 import requests
 
 from PIL import Image
-import PySimpleGUI as sg
+import FreeSimpleGUI as sg
 
 from config import Config
 

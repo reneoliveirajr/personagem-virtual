@@ -1,0 +1,15 @@
+[project]
+name = "personagem-virtual"
+version = "0.1.0-alpha"
+description = "Simulador de conversas interativas com personagens usando IA"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "duckduckgo-search>=8.1.1",
+    "freesimplegui>=5.2.0.post1",
+    "openai>=2.15.0",
+    "pillow>=12.1.0",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+    "tenacity>=9.1.2",
+]

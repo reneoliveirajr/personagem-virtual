@@ -2,9 +2,9 @@ import asyncio
 import random
 
 from PIL import ImageTk
-import PySimpleGUI as sg
+import FreeSimpleGUI as sg
 
-from bing_api import BingAPI
+from duckduckgo_api import DuckDuckGoAPI
 from config import Config
 from openai_api import OpenAIBOT
 
@@ -12,7 +12,7 @@ from openai_api import OpenAIBOT
 class Interface:
     def __init__(self):
         self.config = Config()
-        self.bing_api = BingAPI()
+        self.image_api = DuckDuckGoAPI()
         self.imagens_baixadas_lazy = []
         self.personagem_lazy = None
         self.idade_lazy = None
@@ -24,7 +24,7 @@ class Interface:
 
     async def baixar_imagens_lazy(self, idade, personagem):
         if not self.imagens_baixadas_lazy or idade != self.idade_lazy or personagem != self.personagem_lazy:
-            self.imagens_baixadas_lazy = await asyncio.to_thread(self.bing_api.obter_imagem, idade, personagem)
+            self.imagens_baixadas_lazy = await asyncio.to_thread(self.image_api.obter_imagem, idade, personagem)
             self.personagem_lazy = personagem
             self.idade_lazy = idade
         else:
@@ -52,7 +52,7 @@ class Interface:
              sg.Image(key="-IMAGEM2-", size=(500, 500))],
             [sg.Column([[sg.Button("Sair")]], justification="right")],
         ]
-        janela = sg.Window("Personagem Virtual - by René - Versão ALPHA3.1", layout, resizable=True)
+        janela = sg.Window("Personagem Virtual - by René - v0.1.0-alpha", layout, resizable=True)
         historico = ""
         while True:
             try:
